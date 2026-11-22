@@ -1,10 +1,10 @@
 {
   "en": {
     "sku": "0550X0850BWSTDPB060UC444MXX",
-    "pages": 214,
-    "spine_in": 0.542,
+    "pages": 216,
+    "spine_in": 0.5465,
     "cover_in": [
-      11.792,
+      11.7965,
       8.75
     ],
     "interior": "broken-collective-en-interior.pdf",
@@ -13,10 +13,10 @@
   },
   "he": {
     "sku": "0550X0850BWSTDPB060UC444MXX",
-    "pages": 188,
-    "spine_in": 0.4834,
+    "pages": 190,
+    "spine_in": 0.4879,
     "cover_in": [
-      11.7334,
+      11.7379,
       8.75
     ],
     "interior": "broken-collective-he-interior.pdf",

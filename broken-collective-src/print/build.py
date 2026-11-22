@@ -66,6 +66,11 @@ T = {
         'set': 'סודר באותיות פרנק ריהל ליברה וקרנטינה.',
         'printed': 'הודפס לפי הזמנה.',
         'credit': 'עיצוב והפקה: Dubel Team · DubelTeam.com',
+        'slip': {'kicker': 'תעודת משלוח', 'title': 'העותק הזה הודפס בשבילך.',
+                 'rows': [('פריט', 'קולקטיב שבור — כריכה רכה'), ('מהדורה', 'עברית · עונות \u20662020–2025\u2069'),
+                          ('הדפסה', 'לפי הזמנה, על נייר קרם'), ('נמכר על ידי', 'Dubel Team · dubelteam.com')],
+                 'order': 'מספר הזמנה', 'note': 'תודה שהזמנת. כל עותק מודפס רק אחרי שמישהו מבקש אותו — אז זה שלך באמת. הגיע פגום או קרוע? שלחו צילום לכתובת fanlife@dubelteam.com תוך 30 יום, ונדפיס עותק חדש.',
+                 'tapes': 'הספר נקרא גם כסדרה: קלטות קיפסלי.'},
         'blurb': ['שלושה צעירים. שני צדי הגדר. שש שנים שבהן העולם נסדק.',
                   'אלכס, לוחם משוחרר ואולטראס של הפועל. נטלי, אחותו, בת שש־עשרה בסגר. מהראן, נער ממחנה שאטי שאוהב בסתר את האדום.',
                   'רומן שנכתב בזמן אמת, עונה אחרי עונה, יחד עם המציאות — ועדיין נכתב.'],
@@ -94,6 +99,11 @@ T = {
         'set': 'Set in Literata and Karantina.',
         'printed': 'Printed on demand.',
         'credit': 'Design & production: Dubel Team · DubelTeam.com',
+        'slip': {'kicker': 'Packing slip', 'title': 'This copy was printed for you.',
+                 'rows': [('Item', 'Broken Collective — paperback'), ('Edition', 'English · Seasons 2020–2025'),
+                          ('Printed', 'On demand, on cream paper'), ('Sold by', 'Dubel Team · dubelteam.com')],
+                 'order': 'Order no.', 'note': 'Thank you for ordering. Every copy is printed only once someone asks for it — so this one is truly yours. Arrived damaged or torn? Send a photo to fanlife@dubelteam.com within 30 days and a new copy will be printed.',
+                 'tapes': 'The book is also read as a series: The Kypseli Tapes.'},
         'blurb': ['Three young people. Two sides of a fence. Six years in which the world cracked.',
                   'Alex, a discharged soldier and Hapoel ultra. Natalie, his sister, sixteen and in lockdown. Mehran, a boy from the Shati camp with a secret love for red.',
                   'A novel written in real time, season by season, alongside reality — and still being written.'],
@@ -309,6 +319,26 @@ h3.scene:first-child {{ margin-top: 0 }}
 .colo {{ padding-top: 4.2in; text-align:center; font-size: 8.2pt; line-height: 12pt; color:#333 }}
 .colo p {{ text-align:center; text-indent:0; hyphens:manual }}
 .colo .dt {{ font: 400 8pt/1 Kar; letter-spacing: .34em; margin-top: .25in }}
+
+/* the packing slip: the bar bill again — a docket at the very end of the copy (Lulu ships white-label) */
+.slip {{ padding-top: .35in }}
+.slip .k {{ font: 400 10pt/1 Kar; letter-spacing:.46em; color:#3a3a3a }}
+.slip h2 {{ font: 700 25pt/1 Kar; margin: .12in 0 .24in }}
+.slip .docket {{ border-top: 2.4pt solid #1a1a1a; border-bottom: 2.4pt solid #1a1a1a; padding: .1in 0 .06in }}
+.slip .row {{ display:flex; justify-content:space-between; gap:.12in; padding: .055in 0; border-bottom: .6pt dashed #8a8a8a; font-size: 9pt }}
+.slip .row:last-child {{ border-bottom: 0 }}
+.slip .row b {{ font: 400 9.5pt/1.2 Kar; letter-spacing:.14em; white-space:nowrap }}
+.slip .row span {{ text-align: {'left' if he else 'right'} }}
+.slip .ord {{ display:flex; align-items:flex-end; gap:.12in; margin-top:.2in; font: 400 9.5pt/1 Kar; letter-spacing:.14em }}
+.slip .ord i {{ flex:1; border-bottom: .8pt solid #1a1a1a; height: .2in }}
+.slip p {{ text-indent:0; text-align: {'right' if he else 'left'}; font-size: 8.8pt; line-height: 12.6pt; margin-top: .22in; hyphens: manual }}
+.slip .foot {{ display:flex; align-items:center; gap:.16in; margin-top:.26in }}
+.slip .foot .qr {{ width:.72in; height:.72in; flex:none }}
+.slip .foot .qr svg {{ width:100%; height:100%; display:block }}
+.slip .foot div {{ font: 400 9.5pt/1.4 Kar; letter-spacing:.1em }}
+.slip .u {{ font: 400 8pt/1 Lit; direction:ltr; unicode-bidi:isolate; letter-spacing:0 }}
+.slip .cut {{ margin-top:.3in; border-top: 1pt dashed #5a5a5a; position:relative }}
+.slip .cut::before {{ content:'✂'; position:absolute; top:-7pt; {'right' if he else 'left'}: 0; font-size:10pt; background:#fff; padding: 0 3pt }}
 """
 
 
@@ -372,6 +402,12 @@ def interior_html(lang: str) -> str:
       <div class="qr">{qr(f"{SITE}/{lang}/")}</div><p>{t["tbcScan"]}</p><div class="url">dubelteam.com/broken-collective</div></section>''')
     parts.append(f'''<section class="bare page colo"><p>{t["title"]} · {t["author"]}</p><p>{t["set"]}</p><p>{t["credit"]}</p>
       <div class="dt">{t["edition"]}</div></section>''')
+    sl = t['slip']
+    rows = ''.join(f'<div class="row"><b>{html.escape(a)}</b><span>{html.escape(b).replace("&#x27;", "\'")}</span></div>' for a, b in sl['rows'])
+    parts.append(f'''<section class="bare page slip"><div class="k">{sl["kicker"]}</div><h2>{sl["title"]}</h2>
+      <div class="docket">{rows}</div><div class="ord">{sl["order"]}<i></i></div><p>{html.escape(sl["note"])}</p>
+      <div class="foot"><div class="qr">{qr(f"{SITE}/{lang}/tapes/")}</div><div>{sl["tapes"]}<br><span class="u">dubelteam.com/broken-collective/{lang}/tapes</span></div></div>
+      </section>''')
     return f'''<!doctype html><html lang="{lang}" dir="{t["dir"]}"><head><meta charset="utf-8"><title>{t["title"]}</title>
       <style>{interior_css(lang)}</style></head><body>{"".join(parts)}</body></html>'''
 
