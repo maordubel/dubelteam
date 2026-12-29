@@ -900,3 +900,78 @@ html[data-theme='night'] .finale-bill {
 .pb-photo__back { inset-inline-start: 0; top: 0; transform: rotate(-4deg) }
 .pb-photo__front { inset-inline-end: 0; bottom: 0; transform: rotate(3deg) }
 .pb-both[aria-pressed='true'] { background: var(--color-thread); border-color: var(--color-thread); color: var(--color-paper) }
+
+/* ── listening: the podcast ──
+   One red thread runs off the show's cover, across the page and through every tape's cover (it always enters and leaves
+   a cover at the same height), so the page is a single drawing. */
+@font-face { font-family: 'Special Elite'; src: url('/broken-collective/fonts/special-elite.woff2') format('woff2'); font-display: swap }
+.ld-reel { position: relative; display: inline-block; width: 20px; height: 20px; flex: none; border: 2px solid var(--color-thread); border-radius: 50% }
+.ld-reel::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--color-thread) }
+.ld-title { margin-top: 6px; font-family: 'Special Elite', 'Courier New', monospace; font-size: clamp(2.6rem, 13vw, 5.6rem); line-height: .98; letter-spacing: -.02em }
+.ld-hero { display: flex; flex-direction: column }
+/* phone: the cover carries the name, so it comes first and the heading is for screen readers only */
+.ld-hero__text { order: 2; padding: 24px 20px 28px }
+.ld-hero__art { position: relative; order: 1 }
+.ld-hero__art img { display: block; width: 100%; height: auto }
+@media (max-width: 63.99rem) { .ld-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap } }
+.ld-cta { background: var(--color-thread); border-color: var(--color-thread); color: var(--color-paper) }
+.ch-tapes { display: grid; gap: 10px; margin-top: 40px }
+.ch-tapes .ch-tape { margin-top: 0 }
+
+.ld-wall { display: grid; grid-auto-flow: column; grid-auto-columns: 74vw; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none }
+.ld-wall::-webkit-scrollbar { display: none }
+.ld-cover { position: relative; display: block; scroll-snap-align: center; cursor: pointer }
+.ld-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1 }
+.ld-cover:focus-visible { outline-offset: -6px; outline-width: 4px }
+.ld-badge { position: absolute; right: 16px; top: 16px; display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--art-paper); color: var(--art-ink); border: 2px solid var(--art-ink) }
+.ld-cover[aria-pressed='true'] .ld-badge { background: var(--art-red); color: var(--art-paper); border-color: var(--art-paper) }
+
+.ld-list { margin-top: 12px; border-top: 1.5px solid var(--color-ink) }
+.ld-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; border-bottom: 1px solid var(--color-rule); scroll-margin: 120px }
+.ld-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 72px; padding: 12px 0; text-align: start; cursor: pointer }
+.ld-row:hover, .ld-list li[data-on] .ld-row { color: var(--color-thread) }
+.ld-no { font-family: 'Special Elite', monospace; font-size: 1.6rem; line-height: 1; color: var(--color-thread) }
+.ld-min { display: none; font-size: .875rem; color: var(--color-ink-soft); white-space: nowrap }
+.ld-read { display: inline-flex; min-width: 44px; min-height: 48px; align-items: center; justify-content: center; text-decoration: underline; text-decoration-color: var(--color-rule); font-size: .9375rem }
+.ld-read:hover { text-decoration-color: var(--color-thread) }
+.ld-list .ld-next { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 18px 0; align-items: baseline }
+
+.ld-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 40; background: var(--art-ink); color: var(--art-paper); padding-bottom: env(safe-area-inset-bottom) }
+.ld-bar__in { display: flex; align-items: center; gap: 10px; max-width: 72rem; margin: 0 auto; padding: 8px 14px 10px; flex-wrap: wrap }
+.ld-bar__in > img { width: 48px; height: 48px }
+.ld-time { font-size: .8125rem; font-variant-numeric: tabular-nums; color: #cfc6b8 }
+.ld-keys { display: flex; align-items: center; justify-content: space-between; width: 100% }
+.ld-key { display: grid; min-width: 48px; height: 48px; place-items: center; font-family: 'Special Elite', monospace; font-size: 1.05rem; cursor: pointer }
+.ld-key:hover { color: #ff8d94 }
+.ld-key--play { width: 56px; height: 56px; border-radius: 50%; background: var(--art-paper); color: var(--art-ink) }
+.ld-key--play:hover { background: #ff5c66; color: var(--art-ink) }
+.ld-key--close { font-size: 1.6rem }
+.ld-bar :focus-visible { outline-color: #ff8d94 }
+/* the seek line is the thread itself */
+.ld-seek { display: block; width: 100%; height: 24px; margin: -10px 0 -8px; appearance: none; background: transparent; cursor: pointer }
+.ld-seek::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(90deg, #ff5c66 var(--at), #5b5463 var(--at)) }
+.ld-seek::-moz-range-track { height: 4px; background: linear-gradient(90deg, #ff5c66 var(--at), #5b5463 var(--at)) }
+.ld-seek::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #ff5c66; border: 2px solid var(--art-paper) }
+.ld-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #ff5c66; border: 2px solid var(--art-paper) }
+
+@media (min-width: 40rem) and (max-width: 63.99rem) { .ld-wall { grid-auto-columns: 40vw } }
+@media (min-width: 64rem) {
+  .ld-hero { display: grid; grid-template-columns: minmax(0, 1fr) min(46vw, 38rem); align-items: center; gap: 40px; max-width: 72rem; margin: 0 auto; padding: 0 40px 56px }
+  .ld-hero__text { order: 0; padding: 0 }
+  .ld-hero__art { order: 0 }
+  /* desktop: the name is the headline, so only the cassette shows (the lower 65.5% of the cover); its thread leaves at
+     73% of the cover = 58.8% of the crop, and runs off the edge of the page */
+  .ld-hero__art img { aspect-ratio: 1 / .655; object-fit: cover; object-position: bottom }
+  .ld-hero__art::after { content: ''; position: absolute; top: 58.8%; inset-inline-start: 100%; width: 50vw; height: 2.3%; transform: translateY(-50%); background: var(--art-red) }
+  .ld-wall { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible }
+  .ld-badge { opacity: 0; transition: opacity .15s }
+  .ld-cover:hover .ld-badge, .ld-cover:focus-visible .ld-badge, .ld-cover[aria-pressed='true'] .ld-badge { opacity: 1 }
+  .ld-list li { grid-template-columns: minmax(0, 1fr) 64px 72px }
+  .ld-row { grid-template-columns: 72px minmax(0, 1fr) }
+  .ld-min { display: block }
+  .ld-bar__in { flex-wrap: nowrap; padding: 8px 40px 12px }
+  .ld-keys { width: auto; gap: 4px }
+  .ch-tapes { grid-template-columns: 1fr 1fr }
+}
+@media (hover: none) { .ld-badge { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .ld-badge { transition: none } }
