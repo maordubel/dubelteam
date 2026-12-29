@@ -1,6 +1,6 @@
-:HL["/broken-collective/_next/static/chunks/414a4sv7s6vce.css","style"]
+:HL["/broken-collective/_next/static/chunks/2thfx9pa4hltm.css","style"]
 :HC["/",""]
 :HL["/logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":[]},"h":112,"c":"$Q2"}]]
-0:{"b":"e7EJebaV3Sw0L7pWtVAh-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"6pU6JMV2D90ZgpwGOfLMq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
