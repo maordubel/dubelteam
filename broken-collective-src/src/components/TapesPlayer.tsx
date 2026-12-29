@@ -1,20 +1,21 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import { tapeEmbed, type Lang, type Tape } from '@/lib/book'
+import { useEffect, useState } from 'react'
+import { chapterHref, tapeEmbed, tapeNo as num, type Lang, type Tape } from '@/lib/book'
+import { useLive } from './useLive'
 
 /* the newest tape plays first; the list beside it (under it on a phone) swaps the player */
-const chapterHref = (lang: Lang, chapter: string) => {
-  if (chapter === 'intro') return `/${lang}/prologue/`
-  const [y, n] = chapter.split('-')
-  return `/${lang}/${y}/${Number(n)}/`
-}
-
-export function TapesPlayer({ lang, tapes, labels }: { lang: Lang; tapes: Tape[]; labels: { tape: string; read: string; all: string; next: string } }) {
-  const [now, setNow] = useState(tapes[0])
+export function TapesPlayer({ lang, tapes: all, builtAt, labels }: { lang: Lang; tapes: Tape[]; builtAt: number; labels: { tape: string; read: string; all: string; next: string } }) {
+  const tapes = useLive(all, builtAt).out.slice().reverse()
+  const [picked, setNow] = useState<Tape | null>(null)
+  useEffect(() => {
+    const m = /^#tape-(\d\d)$/.exec(window.location.hash)
+    const hit = m && all.find((x) => num(x) === m[1] && Date.parse(x.at) <= Date.now())
+    if (hit) setNow(hit)
+  }, [all])
+  const now = picked ?? tapes[0]
   if (!now) return null
-  const num = (x: Tape) => String(x.n).padStart(2, '0')
   return (
     <div className="tp-wrap mt-8">
       <div>

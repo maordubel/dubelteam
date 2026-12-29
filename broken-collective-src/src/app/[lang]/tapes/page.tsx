@@ -18,6 +18,7 @@ const COPY = {
     read: 'לקרוא את הפרק',
     next: 'קלטת חדשה בכל יום ראשון · 19:00',
     all: 'כל הקלטות',
+    listen: 'להאזין כפודקאסט',
   },
   en: {
     title: 'The Kypseli Tapes',
@@ -29,6 +30,7 @@ const COPY = {
     read: 'Read the chapter',
     next: 'A new tape every Sunday · 19:00',
     all: 'All tapes',
+    listen: 'Listen as a podcast',
   },
 } as const
 
@@ -52,7 +54,8 @@ export default async function Tapes({ params }: { params: Promise<{ lang: string
   if (!isLang(lang)) notFound()
   const other: Lang = lang === 'he' ? 'en' : 'he'
   const c = COPY[lang]
-  const tapes = [...TAPES].reverse()
+  const builtAt = Date.now()
+  const tapes = TAPES.filter((x) => Date.parse(x.at) <= builtAt).reverse()
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -60,7 +63,7 @@ export default async function Tapes({ params }: { params: Promise<{ lang: string
       '@type': 'VideoObject',
       position: i + 1,
       name: `The Kypseli Tapes · ${String(x.n).padStart(2, '0')} · ${x.title.en}`,
-      uploadDate: x.date,
+      uploadDate: x.at,
       thumbnailUrl: `https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${x.id}`,
       description: c.lead,
@@ -83,11 +86,14 @@ export default async function Tapes({ params }: { params: Promise<{ lang: string
           <a className="tp-cta" href={CHANNEL.url} target="_blank" rel="noopener noreferrer">
             {c.channel} <span aria-hidden="true">↗</span>
           </a>
+          <Link className="tp-cta" href={`/${lang}/listen/`}>
+            <span className="ld-reel" aria-hidden="true" /> {c.listen}
+          </Link>
         </div>
         <div className="mt-10">
           <ThreadRule />
         </div>
-        <TapesPlayer lang={lang} tapes={tapes} labels={{ tape: c.tape, read: c.read, all: c.all, next: c.next }} />
+        <TapesPlayer lang={lang} tapes={TAPES} builtAt={builtAt} labels={{ tape: c.tape, read: c.read, all: c.all, next: c.next }} />
         <p className="mt-10 text-sm text-ink-faint">
           <Link href={`/${lang}/`} className="underline decoration-rule underline-offset-4 hover:decoration-thread">
             {lang === 'he' ? 'חזרה לספר' : 'Back to the book'}

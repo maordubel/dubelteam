@@ -29,6 +29,13 @@ export function SiteHeader({ lang, altHref }: { lang: Lang; altHref: string }) {
             {lang === 'he' ? 'קלטות' : 'Tapes'}
           </Link>
           <Link
+            href={`/${lang}/listen/`}
+            className="hidden min-h-11 items-center gap-2 px-2 font-display text-h4 text-ink hover:text-thread desk:inline-flex"
+          >
+            <span className="ld-reel" aria-hidden="true" />
+            {lang === 'he' ? 'האזנה' : 'Listen'}
+          </Link>
+          <Link
             href={`/${lang}/#paperback`}
             className="hidden min-h-11 items-center px-2 text-ink-soft underline-offset-4 hover:text-ink hover:underline desk:inline-flex"
           >

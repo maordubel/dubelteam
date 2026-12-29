@@ -110,14 +110,39 @@ export const GOODS = {
   },
 } as const
 
-/** The Kypseli Tapes — the book read as a series on YouTube, one tape every Sunday at 19:00 (Athens). Newest last. */
+/** The Kypseli Tapes — the book read as a series: on YouTube and as a podcast, one tape every Sunday at 19:00 (Athens).
+ * Newest last. A tape may be listed ahead of time: the pages show it only once `at` has passed (useLive). */
 export const CHANNEL = { url: 'https://www.youtube.com/@TheKypseliTapes', uploads: 'UUEfldw4qlzEAxBoNmgaWd7g' }
-export type Tape = { n: number; id: string; chapter: string; title: { he: string; en: string }; date: string }
+export type Tape = { n: number; id: string; chapter: string; title: { he: string; en: string }; hook: string; at: string; seconds: number }
 export const TAPES: Tape[] = [
-  { n: 0, id: 'Ya1CSJyEF1g', chapter: 'intro', title: { he: 'מבוא', en: 'Prologue' }, date: '2026-11-13' },
-  { n: 1, id: 'TsEOmP-VLgU', chapter: '2020-01', title: { he: 'הסדק במראה', en: 'The Crack in the Mirror' }, date: '2026-11-15' },
+  { n: 0, id: 'Ya1CSJyEF1g', chapter: 'intro', title: { he: 'מבוא', en: 'Prologue' }, hook: 'Tel Aviv. Gaza. One red thread.', at: '2026-11-13T19:00:00+02:00', seconds: 335 },
+  { n: 1, id: 'TsEOmP-VLgU', chapter: '2020-01', title: { he: 'הסדק במראה', en: 'The Crack in the Mirror' }, hook: 'January 2020: nobody knew what was coming.', at: '2026-11-15T19:00:00+02:00', seconds: 931 },
+  { n: 2, id: 'HaPUCkgZKlo', chapter: '2020-02', title: { he: 'תה, לימון וספרים ישנים', en: 'Tea, Lemon and Old Books' }, hook: 'The night the world shut its doors.', at: '2026-11-22T19:00:00+02:00', seconds: 1339 },
+  { n: 3, id: 'HfeqhcKdwUU', chapter: '2020-03', title: { he: 'מרידות קטנות', en: 'Small Rebellions' }, hook: 'The bar that didn’t officially exist.', at: '2026-11-29T19:00:00+02:00', seconds: 831 },
+  { n: 4, id: 'eiF1Ba_xq1Y', chapter: '2020-03', title: { he: 'מרידות קטנות, חלק שני', en: 'Small Rebellions, Part Two' }, hook: 'The summer the city screamed.', at: '2026-12-06T19:00:00+02:00', seconds: 970 },
+  { n: 5, id: 'wFvnX8GOM8U', chapter: '2020-04', title: { he: 'תחנה סופית', en: 'Last Stop' }, hook: 'The police raided the secret party.', at: '2026-12-13T19:00:00+02:00', seconds: 799 },
+  { n: 6, id: 'om5DHvalziY', chapter: '2021-01', title: { he: 'נשימה כנשק', en: 'Breath as a Weapon' }, hook: 'Ten days locked in. Then he chose Athens.', at: '2026-12-20T19:00:00+02:00', seconds: 338 },
+  { n: 7, id: 'aMjcSh0aSSg', chapter: '2021-02', title: { he: 'אמונה עיוורת', en: 'Blind Faith' }, hook: 'A boy in Gaza, a match in Tel Aviv, one wrong letter.', at: '2026-12-27T19:00:00+02:00', seconds: 466 },
+  { n: 8, id: 'bNtvhqNOL6E', chapter: '2021-03', title: { he: 'נאמר כבר הכול', en: 'Everything Has Been Said' }, hook: 'Gaza and Holon, May 2021: the same eleven nights.', at: '2027-01-03T19:00:00+02:00', seconds: 720 },
+  { n: 9, id: 'ck23UXSiytM', chapter: '2021-04', title: { he: 'רואים שלא רואים', en: 'Seeing Without Seeing' }, hook: 'The king has fallen. He was pouring drinks in Athens.', at: '2027-01-10T19:00:00+02:00', seconds: 438 },
+  { n: 10, id: '1M4V58a2Tag', chapter: '2021-05', title: { he: 'יש לי סיכוי', en: 'I Have a Chance' }, hook: 'A boy from Gaza sent her a friend request.', at: '2027-01-17T19:00:00+02:00', seconds: 849 },
 ]
+export const tapeNo = (x: { n: number }) => String(x.n).padStart(2, '0')
 export const tapeFor = (chapterId: string) => TAPES.find((x) => x.chapter === chapterId) ?? null
+/** The podcast: feed, audio and covers live in /podcast at the root of dubelteam.com (see podcast/README.md).
+ * A platform's button appears once its address is filled in. */
+export const PODCAST = {
+  feed: `${ORIGIN}/podcast/en/feed.xml`,
+  spotify: '',
+  apple: '',
+  audio: (x: { n: number }) => `/podcast/en/audio/${tapeNo(x)}.mp3`,
+  cover: (lang: Lang, x: { n: number }) => `/podcast/${lang}/web/${tapeNo(x)}.jpg`,
+}
+export const chapterHref = (lang: Lang, chapter: string) => {
+  if (chapter === 'intro') return `/${lang}/prologue/`
+  const [y, n] = chapter.split('-')
+  return `/${lang}/${y}/${Number(n)}/`
+}
 /** the player: Hebrew pages open with the Hebrew subtitles on */
 export const tapeEmbed = (id: string, lang: Lang) =>
   `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&cc_load_policy=1&cc_lang_pref=${lang}&hl=${lang}`
