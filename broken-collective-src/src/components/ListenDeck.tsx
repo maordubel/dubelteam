@@ -124,6 +124,7 @@ export function ListenDeck({ lang, tapes, builtAt }: { lang: Lang; tapes: Tape[]
         ref={audio}
         preload="none"
         onPlay={(e) => { e.currentTarget.playbackRate = rate; setOn(true) }}
+        onPlaying={() => setFailed(false)}
         onPause={() => setOn(false)}
         onError={(e) => {
           const a = e.currentTarget
