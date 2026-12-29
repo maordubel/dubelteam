@@ -151,6 +151,8 @@ export function ListenDeck({ lang, tapes, builtAt }: { lang: Lang; tapes: Tape[]
         onTimeUpdate={(e) => {
           const t = e.currentTarget.currentTime
           setAt(t)
+          // a moving clock is the proof that it plays, whatever order the browser sent its events in
+          if (!e.currentTarget.paused && t > 0) { setOn(true); setFailed(false) }
           if (now && Math.floor(t) % 5 === 0) try { localStorage.setItem(KEY, JSON.stringify({ ...load(), [now.n]: Math.floor(t) })) } catch { /* private window */ }
         }}
         onEnded={() => {
