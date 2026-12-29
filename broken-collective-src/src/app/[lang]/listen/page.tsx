@@ -70,6 +70,7 @@ export default async function Listen({ params }: { params: Promise<{ lang: strin
     name: 'The Kypseli Tapes',
     url: abs(`/${lang}/listen/`),
     webFeed: PODCAST.feed,
+    sameAs: [PODCAST.spotify, PODCAST.apple].filter(Boolean),
     image: `${ORIGIN}/podcast/en/covers/show.jpg`,
     inLanguage: 'en',
     description: COPY.en.lead,
