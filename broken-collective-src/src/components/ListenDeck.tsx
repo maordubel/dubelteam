@@ -54,7 +54,7 @@ export function ListenDeck({ lang, tapes, builtAt }: { lang: Lang; tapes: Tape[]
         })
     }
     setFailed(false)
-    a.play().catch((e: unknown) => { if ((e as Error)?.name !== 'AbortError') setFailed(true) })
+    a.play().catch((e: unknown) => { if ((e as Error)?.name === 'NotAllowedError') setFailed(true) })
   }, [])
   const toggle = (x: Tape) => (now?.n === x.n && on ? audio.current?.pause() : start(x))
   const jump = (s: number) => { const a = audio.current; if (a) a.currentTime = Math.max(0, Math.min((now?.seconds ?? 0) - 1, a.currentTime + s)) }
@@ -125,7 +125,28 @@ export function ListenDeck({ lang, tapes, builtAt }: { lang: Lang; tapes: Tape[]
         preload="none"
         onPlay={(e) => { e.currentTarget.playbackRate = rate; setOn(true) }}
         onPause={() => setOn(false)}
-        onError={(e) => { if (e.currentTarget.getAttribute('src')) { setFailed(true); setOn(false) } }}
+        onError={(e) => {
+          const a = e.currentTarget
+          const src = a.getAttribute('src')
+          if (!src || !now) return
+          // the store sends large files without a sound type, which some browsers refuse: hand them the same file, named
+          if (!src.startsWith('blob:')) {
+            const n = String(now.n)
+            const from = at
+            fetch(src)
+              .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+              .then((b) => {
+                if (a.dataset.n !== n) return
+                a.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }))
+                a.currentTime = from
+                return a.play()
+              })
+              .catch(() => { if (a.dataset.n === n) { setFailed(true); setOn(false) } })
+            return
+          }
+          setFailed(true)
+          setOn(false)
+        }}
         onTimeUpdate={(e) => {
           const t = e.currentTarget.currentTime
           setAt(t)
