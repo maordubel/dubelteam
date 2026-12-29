@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { TapesPlayer } from '@/components/TapesPlayer'
 import { ThreadRule } from '@/components/Thread'
-import { CHANNEL, LANGS, TAPES, abs, isLang, type Lang } from '@/lib/book'
+import { CHANNEL, LANGS, PODCAST, TAPES, abs, isLang, type Lang } from '@/lib/book'
 
 const COPY = {
   he: {
@@ -19,6 +19,7 @@ const COPY = {
     next: 'קלטת חדשה בכל יום ראשון · 19:00',
     all: 'כל הקלטות',
     listen: 'להאזין כפודקאסט',
+    spotify: 'להאזין בספוטיפיי',
   },
   en: {
     title: 'The Kypseli Tapes',
@@ -31,6 +32,7 @@ const COPY = {
     next: 'A new tape every Sunday · 19:00',
     all: 'All tapes',
     listen: 'Listen as a podcast',
+    spotify: 'Listen on Spotify',
   },
 } as const
 
@@ -86,6 +88,11 @@ export default async function Tapes({ params }: { params: Promise<{ lang: string
           <a className="tp-cta" href={CHANNEL.url} target="_blank" rel="noopener noreferrer">
             {c.channel} <span aria-hidden="true">↗</span>
           </a>
+          {PODCAST.spotify ? (
+            <a className="tp-cta" href={PODCAST.spotify} target="_blank" rel="noopener noreferrer">
+              {c.spotify} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
           <Link className="tp-cta" href={`/${lang}/listen/`}>
             <span className="ld-reel" aria-hidden="true" /> {c.listen}
           </Link>

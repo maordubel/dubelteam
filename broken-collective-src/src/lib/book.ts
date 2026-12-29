@@ -133,7 +133,7 @@ export const tapeFor = (chapterId: string) => TAPES.find((x) => x.chapter === ch
  * A platform's button appears once its address is filled in. */
 export const PODCAST = {
   feed: `${ORIGIN}/podcast/en/feed.xml`,
-  spotify: '',
+  spotify: 'https://open.spotify.com/show/4gZU4y3kWarf98BnaC5zMt',
   apple: '',
   audio: (x: { n: number }) => `/podcast/en/audio/${tapeNo(x)}.mp3`,
   cover: (lang: Lang, x: { n: number }) => `/podcast/${lang}/web/${tapeNo(x)}.jpg`,
