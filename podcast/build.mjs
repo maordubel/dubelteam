@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const ORIGIN = 'https://www.dubelteam.com/podcast'
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const html = (s) => '<p>' + x(s).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n\n+/g, '</p><p>').replace(/\n/g, '<br/>') + '</p>'
+// The newline after each tag keeps words apart in list previews (Spotify), which drop the tags.
+const html = (s) => '<p>' + x(s).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace(/\n\n+/g, '</p>\n<p>').replace(/\n/g, '<br/>\n') + '</p>'
 const rfc = (d) => new Date(d).toUTCString().replace('GMT', '+0000')
 
 for (const lang of fs.readdirSync(here).filter((d) => fs.existsSync(path.join(here, d, 'show.json')))) {
