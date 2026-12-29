@@ -171,7 +171,7 @@ export function ListenDeck({ lang, tapes, builtAt }: { lang: Lang; tapes: Tape[]
             <img src={PODCAST.cover(lang, now)} alt="" width={56} height={56} />
             <div className="min-w-0 flex-1">
               <p className="truncate font-display text-h4">{tapeNo(now)} · {now.title[lang]}</p>
-              <p className="ld-time" role={failed ? 'alert' : undefined}>{failed ? c.fail : <span dir="ltr">{clock(at)} / {clock(now.seconds)}</span>}</p>
+              <p className="ld-time" role={failed && !on ? 'alert' : undefined}>{failed && !on ? c.fail : <span dir="ltr">{clock(at)} / {clock(now.seconds)}</span>}</p>
             </div>
             <div className="ld-keys" dir="ltr">
               <button type="button" onClick={speed} className="ld-key ld-key--text" aria-label={`${c.speed} ${rate}`}>{rate}×</button>
